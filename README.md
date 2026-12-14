@@ -1,4 +1,4 @@
-# MIS PLEGARIAS — PASTORES · V1.3 BETA
+# MIS PLEGARIAS — PASTORES · V1.6 BETA
 
 Proyecto independiente. © 2026 Roberto A. Gigliotti. Todos los derechos reservados. Aplicación gratuita en evaluación; utilizar exclusivamente datos ficticios.
 
@@ -22,3 +22,8 @@ V1.4: navegación accesible de traspasos, selección explícita de entregar/reci
 
 ## V1.5 BETA
 Acta de recepción exportable como archivo TXT y registrable desde Estado de mis traspasos, sin volver a introducir la contraseña. Para traspasos nuevos se conservan los identificadores de congregación; el retiro comprueba el hash de la selección original, el plazo de 30 días desde el registro local y confirmación expresa. Los anteriores mantienen el procedimiento original de retiro. El acta contiene teléfono y metadatos, no plegarias; compartir en privado. No autentica identidades ni certifica la entrega. La entrega por WhatsApp sigue siendo manual. Solo datos ficticios.
+
+## V1.6 BETA
+Acceso a Traspaso pastoral antes de las congregaciones; instrucciones paso a paso; confirmación de aceptación destacada; eliminación del anuncio sobre futuros idiomas del canal de WhatsApp. Se mantienen intactos el cifrado, los formatos V1.3/V1.5, el plazo de 30 días, las constancias y la confirmación de borrado. No cambia la aplicación personal. La transcripción local en iPhone sigue pendiente.
+
+Pruebas V1.6: validación de sintaxis y controles de interfaz en Chromium con sesión ficticia en memoria: acceso al traspaso, campos telefónicos, aceptación, invalidación al modificar teléfono y textos en los seis idiomas. La navegación del sitio fue bloqueada por el entorno; no se verificó el intercambio real entre dispositivos ni el almacenamiento persistente.
