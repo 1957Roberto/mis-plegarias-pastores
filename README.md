@@ -18,3 +18,7 @@ V1.3 (14/12/2026): constancias locales de traspaso, teléfonos internacionales d
 Pruebas: sintaxis de JS, IDs HTML, diccionarios de seis idiomas, cifrado y descifrado, contraseña incorrecta, selección de congregaciones, preservación de datos personales, validación del acta y rechazo de alteraciones, límite de 30 días mediante reloj simulado, bloqueo ante registros modificados, respaldo cifrado de constancias. La navegación Chromium fue bloqueada por el entorno de ejecución. Quedan pendientes las pruebas completas de interfaz y en dispositivos reales, envío manual y aceptación bilateral.
 
 V1.4: navegación accesible de traspasos, selección explícita de entregar/recibir/estado, acceso a creación cuando no hay congregaciones, campos grandes y mensajes específicos. El protocolo de cifrado y formato V1.3 no cambia. Las constancias anteriores siguen siendo compatibles. Sin transcripción local compatible, se indica la alternativa de resumen manual.
+
+
+## V1.5 BETA
+Acta de recepción exportable como archivo TXT y registrable desde Estado de mis traspasos, sin volver a introducir la contraseña. Para traspasos nuevos se conservan los identificadores de congregación; el retiro comprueba el hash de la selección original, el plazo de 30 días desde el registro local y confirmación expresa. Los anteriores mantienen el procedimiento original de retiro. El acta contiene teléfono y metadatos, no plegarias; compartir en privado. No autentica identidades ni certifica la entrega. La entrega por WhatsApp sigue siendo manual. Solo datos ficticios.
