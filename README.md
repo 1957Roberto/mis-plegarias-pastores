@@ -42,3 +42,6 @@ Configuración regional: seis complementos jurídicos Rev. 1, en borrador, con s
 
 ### Música para el alma
 Enlace voluntario al canal de YouTube del autor; sin archivos musicales incorporados ni carga automática. Requiere Internet.
+
+### Llamados a la oración — V1.12 BETA
+Agenda local opcional de tres o más horarios distintos, guía de alarmas manuales de iPhone y Android, y próximos horarios del día. No programa alarmas nativas ni insignias exteriores.
