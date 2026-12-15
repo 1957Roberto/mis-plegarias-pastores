@@ -1,4 +1,4 @@
-# Mis Plegarias+ · V1.9 BETA
+# Mis Plegarias+ · V1.10 BETA
 
 Proyecto independiente. © 2026 Roberto A. Gigliotti. Todos los derechos reservados. Aplicación gratuita en evaluación; utilizar exclusivamente datos ficticios.
 
@@ -36,3 +36,6 @@ V1.8 BETA: identidad visible «PLEGARIAS PASTORES — Ancianos y pastores» y no
 Documentación institucional EM2027 Rev1 en seis idiomas, disponible en Configuración. Borradores de consulta; no se modifica el registro de actas pastorales ni se exige aceptación definitiva.
 
 V1.9: identidad exterior Mis Plegarias+ y subtítulo pastoral en seis idiomas. La denominación oficial V.2 queda reservada al lanzamiento autorizado. Se conserva la documentación jurídica histórica como borrador pendiente de armonización nominal.
+
+
+Configuración regional: seis complementos jurídicos Rev. 1, en borrador, con selección local de país y versiones disponibles en español y lengua de referencia. No constituye certificación jurídica.
