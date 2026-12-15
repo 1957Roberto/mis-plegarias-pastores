@@ -1,4 +1,4 @@
-# MIS PLEGARIAS — PASTORES · V1.6 BETA
+# MIS PLEGARIAS — PASTORES · V1.8 BETA
 
 Proyecto independiente. © 2026 Roberto A. Gigliotti. Todos los derechos reservados. Aplicación gratuita en evaluación; utilizar exclusivamente datos ficticios.
 
@@ -27,3 +27,10 @@ Acta de recepción exportable como archivo TXT y registrable desde Estado de mis
 Acceso a Traspaso pastoral antes de las congregaciones; instrucciones paso a paso; confirmación de aceptación destacada; eliminación del anuncio sobre futuros idiomas del canal de WhatsApp. Se mantienen intactos el cifrado, los formatos V1.3/V1.5, el plazo de 30 días, las constancias y la confirmación de borrado. No cambia la aplicación personal. La transcripción local en iPhone sigue pendiente.
 
 Pruebas V1.6: validación de sintaxis y controles de interfaz en Chromium con sesión ficticia en memoria: acceso al traspaso, campos telefónicos, aceptación, invalidación al modificar teléfono y textos en los seis idiomas. La navegación del sitio fue bloqueada por el entorno; no se verificó el intercambio real entre dispositivos ni el almacenamiento persistente.
+
+
+V1.8 BETA: identidad visible «PLEGARIAS PASTORES — Ancianos y pastores» y nombres de instalación en seis idiomas. Iconos y datos sin cambios.
+
+
+## V1.8 BETA
+Documentación institucional EM2027 Rev1 en seis idiomas, disponible en Configuración. Borradores de consulta; no se modifica el registro de actas pastorales ni se exige aceptación definitiva.
