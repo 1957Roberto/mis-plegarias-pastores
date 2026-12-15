@@ -1,4 +1,4 @@
-# Mis Plegarias+ · V1.10 BETA
+# Mis Plegarias+ · V1.11 BETA
 
 Proyecto independiente. © 2026 Roberto A. Gigliotti. Todos los derechos reservados. Aplicación gratuita en evaluación; utilizar exclusivamente datos ficticios.
 
@@ -39,3 +39,6 @@ V1.9: identidad exterior Mis Plegarias+ y subtítulo pastoral en seis idiomas. L
 
 
 Configuración regional: seis complementos jurídicos Rev. 1, en borrador, con selección local de país y versiones disponibles en español y lengua de referencia. No constituye certificación jurídica.
+
+### Música para el alma
+Enlace voluntario al canal de YouTube del autor; sin archivos musicales incorporados ni carga automática. Requiere Internet.
