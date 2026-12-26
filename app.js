@@ -152,7 +152,7 @@ if (location.origin === 'https://1957roberto.github.io' && !location.pathname.st
    });}finally{db.close();}
  }
  async function prepare(password,records){
-   const current=await read(); if(current && !current.envelope?.free)throw Error('Ya existe una bóveda'); if(current?.envelope?.free) records=current.envelope.records;
+   const current=await read(); if(current && !current.envelope?.free)throw Error('Ya existe una bóveda'); if(current?.envelope?.free) records={...current.envelope.records,pin:null};
    const {envelope,recoveryCode}=await root.MPVault.create(records,password);
    const verified=await root.MPVault.unlock(envelope,password);
    try{if(JSON.stringify(verified.records)!==JSON.stringify(records))throw Error('Verificación fallida');}finally{verified.close();}
@@ -1032,7 +1032,7 @@ $('forgotPinDo').onclick=()=>{
  if(pilotBusy||pilotSession)return;
  const p=$('forgotPinPassword').value,n=Number($('forgotPinLength').value),v=$('forgotPinNew').value,q=$('forgotPinConfirm').value;
  if(!pinValid(v,n)||v!==q){pilotStatus('Introducí dos PIN iguales de la longitud elegida.');return;}
- pilotRun(async()=>{pilotClearSecrets();const session=await MPVaultStore.open(p);try{const records=session.records;records.pin=await pinMake(v,n);await session.save(records);}finally{session.close();}pilotView('pilotLocked');pilotStatus('PIN restablecido. Abrí la bóveda con tu contraseña; después podrás usar el nuevo PIN.');},'No se pudo restablecer el PIN. Verificá la contraseña de la bóveda.');
+ pilotRun(async()=>{pilotClearSecrets();const session=await MPVaultStore.open(p);try{const records=session.records;if(!records.pin)throw Error("No existing quick PIN");records.pin=await pinMake(v,n);await session.save(records);}finally{session.close();}pilotView('pilotLocked');pilotStatus('PIN restablecido. Abrí la bóveda con tu contraseña; después podrás usar el nuevo PIN.');},'No se pudo restablecer el PIN. Verificá la contraseña de la bóveda.');
 };
 $('printRecovery').onclick=()=>{if(!pilotRecovery||pilotBusy)return;document.body.classList.add('print-recovery');try{window.print();}finally{document.body.classList.remove('print-recovery');}};
 $('downloadRecovery').onclick=()=>{if(!pilotRecovery||pilotBusy)return;const text=sec270('Mis plegarias · Tarjeta de recuperación')+' · '+$('recoveryIdentity').textContent+'\n\n'+pilotRecovery+'\n\n'+sec270('Guardá este código en privado. No lo compartas.')+'\n';const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='mis-plegarias-pastores-tarjeta-'+(pilotPrepared?.vaultId||'local')+'-'+new Date().toLocaleDateString('sv-SE')+'-'+new Date().toTimeString().slice(0,8).replace(/:/g,'-')+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);pilotStatus('Se inició la descarga de la tarjeta. Guardala en un lugar privado.');};
@@ -2117,8 +2117,8 @@ translate();
 
 
 // Managed updates: no access to prayer records, vaults, PINs or pastoral data.
-const MP_RELEASE_ID_33="pastores_v1_2_calls_navigation_128";
-const mpRelease33={id:MP_RELEASE_ID_33,label:'V.1.2',sequence:128};
+const MP_RELEASE_ID_33="pastores_v1_3_security_129";
+const mpRelease33={id:MP_RELEASE_ID_33,label:'V.1.3',sequence:129};
 const mpUpdateWords33={
  es:['Actualizaciones','Versión instalada','Buscar actualizaciones','Actualización automática','A partir de 30 días de la publicación. Preferentemente de 02:00 a 05:00, hora local, o al iniciar de forma segura.','Nueva actualización disponible','Actualizar ahora','Más tarde','Buscando actualizaciones…','No se detectó una nueva versión.','Sin conexión o consulta no disponible.','Preparando la actualización…','Cerrá las otras ventanas de esta aplicación y volvé a intentar.','Terminá y guardá tus tareas antes de actualizar.','Las actualizaciones son gratuitas. No es necesario reinstalar. Conservá una copia de seguridad.','Días restantes hasta la actualización automática','El dispositivo decide cuándo puede trabajar en segundo plano.','No se pudo completar la actualización. Volvé a intentar.','Abrir Actualizaciones','Actualización preparada; se aplicará al volver a abrir.','El navegador no admite actualizaciones gestionadas.'],
  en:['Updates','Installed version','Check for updates','Automatic updates','30 days after publication. Preferably 02:00–05:00 local time, or at a safe startup.','New update available','Update now','Later','Checking for updates…','No new version detected.','Offline or check unavailable.','Preparing update…','Close other windows of this app and try again.','Finish and save your work before updating.','Updates are free. No reinstallation required. Keep a backup.','Days until automatic update','The device decides when background execution is possible.','Update could not be completed. Try again.','Open Updates','Update ready; it will apply when reopened.','Managed updates are unavailable in this browser.'],
@@ -2197,4 +2197,40 @@ $('mpWrite35').onclick=$('mpDictate34').onclick;
 function mpEditorTitleUpdate35(){const el=$('mpEditorTitle35');el.dataset.i=editing===null?'mpNew35':'write';el.textContent=t(el.dataset.i);}
 const mpStart35=startEditor;startEditor=function(id=null){mpStart35(id);mpEditorTitleUpdate35();};
 const mpTranslate35=translate;translate=function(){mpTranslate35();mpEditorTitleUpdate35();};
+translate();
+
+// V1.3: choose one access credential before showing any records.
+const securityWords38={"es": ["Protegé tus registros", "Elegí una sola clave para toda la aplicación, tanto para PERSONALES como para ECLESIÁSTICAS.", "Protección básica · PIN de 4 dígitos", "Protección reforzada · PIN de 6 dígitos", "El PIN limita el acceso desde la app; no cifra los registros.", "Protección con cifrado · Contraseña", "Una contraseña de al menos 12 caracteres cifra los registros. Guardá el código de recuperación.", "Guardar clave y continuar", "Elegí y confirmá un PIN de {n} dígitos iguales.", "No se pudo guardar la clave. Volvé a intentar.", "Elegí tu protección al comenzar."], "en": ["Protect your records", "Choose one credential for the entire app, both PERSONAL and CHURCH.", "Basic protection · 4-digit PIN", "Enhanced protection · 6-digit PIN", "The PIN restricts app access; it does not encrypt records.", "Encrypted protection · Password", "A password of at least 12 characters encrypts records. Keep the recovery code.", "Save credential and continue", "Enter and confirm the same {n}-digit PIN.", "Could not save your credential. Try again.", "Choose your protection when you begin."], "pt": ["Proteja seus registros", "Escolha uma única credencial para todo o aplicativo, tanto PESSOAIS quanto ECLESIÁSTICAS.", "Proteção básica · PIN de 4 dígitos", "Proteção reforçada · PIN de 6 dígitos", "O PIN restringe o acesso ao aplicativo; não criptografa os registros.", "Proteção criptografada · Senha", "Uma senha de pelo menos 12 caracteres criptografa os registros. Guarde o código de recuperação.", "Salvar credencial e continuar", "Digite e confirme o mesmo PIN de {n} dígitos.", "Não foi possível salvar a credencial. Tente novamente.", "Escolha sua proteção ao começar."], "fr": ["Protégez vos données", "Choisissez un seul identifiant pour toute l’application, PERSONNELLES et ECCLÉSIASTIQUES.", "Protection de base · PIN à 4 chiffres", "Protection renforcée · PIN à 6 chiffres", "Le PIN limite l’accès à l’application ; il ne chiffre pas les données.", "Protection chiffrée · Mot de passe", "Un mot de passe d’au moins 12 caractères chiffre les données. Conservez le code de récupération.", "Enregistrer et continuer", "Saisissez et confirmez le même PIN à {n} chiffres.", "Impossible d’enregistrer le code. Réessayez.", "Choisissez votre protection au démarrage."], "it": ["Proteggi i tuoi dati", "Scegli una sola credenziale per tutta l’app, PERSONALI ed ECCLESIASTICHE.", "Protezione di base · PIN di 4 cifre", "Protezione rafforzata · PIN di 6 cifre", "Il PIN limita l’accesso all’app; non cifra i dati.", "Protezione cifrata · Password", "Una password di almeno 12 caratteri cifra i dati. Conserva il codice di recupero.", "Salva e continua", "Inserisci e conferma lo stesso PIN di {n} cifre.", "Impossibile salvare la credenziale. Riprova.", "Scegli la protezione all’avvio."], "de": ["Schütze deine Einträge", "Wähle einen Zugang für die gesamte App, PERSÖNLICH und GEMEINDEN.", "Basisschutz · 4-stellige PIN", "Erweiterter Schutz · 6-stellige PIN", "Die PIN beschränkt den App-Zugang; sie verschlüsselt keine Einträge.", "Verschlüsselter Schutz · Passwort", "Ein Passwort mit mindestens 12 Zeichen verschlüsselt die Einträge. Bewahre den Wiederherstellungscode auf.", "Zugang speichern und fortfahren", "Gib dieselbe {n}-stellige PIN zweimal ein.", "Zugang konnte nicht gespeichert werden. Versuche es erneut.", "Wähle deinen Schutz beim Start."]};
+const securityKeys38=['securityTitle38','securityIntro38','securityPin4_38','securityPin6_38','securityPinNote38','securityVault38','securityVaultNote38','securitySave38','securityInvalid38','securityError38','securityWelcome38'];
+for(const [l,w] of Object.entries(securityWords38))securityKeys38.forEach((k,i)=>dict[l][k]=w[i]);
+let securityLength38=4;
+function securityClear38(){for(const id of ['securityPinFirst38','securityPinAgain38'])$(id).value='';}
+function securityChoice38(){securityClear38();pilotClearSecrets();pilotView('mpSecurityChoice38');pilotStatus('');}
+function securityPin38(n){securityLength38=n;securityClear38();for(const id of ['securityPinFirst38','securityPinAgain38'])$(id).maxLength=n;$('securityPinTitle38').textContent=t(n===4?'securityPin4_38':'securityPin6_38');pilotView('mpSecurityPin38');pilotStatus('');$('securityPinFirst38').focus();}
+for(const id of ['securityPinFirst38','securityPinAgain38'])$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,securityLength38);});
+$('securityPin4_38').onclick=()=>securityPin38(4);$('securityPin6_38').onclick=()=>securityPin38(6);
+$('securityChoiceBack38').onclick=()=>{securityClear38();pilotView('welcome');pilotStatus('');};$('securityPinBack38').onclick=securityChoice38;
+$('securityVault38').onclick=()=>{securityClear38();pilotClearSecrets();$('cancelEnable').hidden=false;pilotView('pilotSetup');pilotStatus('');};
+// Reopen the current free store on save; never replace existing records with an empty store.
+$('securityPinSave38').onclick=()=>{
+ if(pilotBusy)return;const v=$('securityPinFirst38').value,q=$('securityPinAgain38').value,n=securityLength38;
+ if(!pinValid(v,n)||v!==q){pilotStatus(t('securityInvalid38').replace('{n}',n));return;}
+ pilotRun(async()=>{let session=null;try{
+  if(await MPVaultStore.mode()!=='free')throw Error('Security mode changed');session=await MPVaultStore.openFree();const records=session.records;
+  if(records.pin){securityClear38();freeLock(session);session=null;return;}
+  const next=await pinMake(v,n),code=pinHex(crypto.getRandomValues(new Uint8Array(16)));next.recovery=await pinHash(code,next.salt);
+  securityClear38();if(!await showPinRecoveryCard(code)){pilotStatus('');return;}
+  records.pin=next;await session.save(records);enterFree(session);session=null;pilotStatus('');
+ }finally{if(session)session.close();}},t('securityError38'));
+};
+$('securityPinAgain38').addEventListener('keydown',e=>{if(e.key==='Enter')$('securityPinSave38').click();});
+// Existing PIN or encrypted vault remains unchanged. Unprotected free mode must choose before entering.
+const securityEnterFree38=enterFree;enterFree=function(session){if(!checkPinConfig(session.records.pin)){session.close();pilotSession=null;pilotPin=null;pilotQuick=false;pilotScrub();securityChoice38();return;}securityEnterFree38(session);};
+// Do not allow a newly encrypted vault to acquire a second routine access credential.
+// Legacy encrypted quick PINs remain usable and may be removed via authenticated settings.
+const securityRender38=pilotPinRender;pilotPinRender=function(){securityRender38();const free=!!pilotSession?.free;$('pilotPinSettings').hidden=!free&&!pilotPin;$('pilotPinDisable').hidden=free||!pilotPin;};
+const securityPinSaveExisting38=$('pilotPinSave').onclick;$('pilotPinSave').onclick=function(){if(pilotSession?.free&&pilotPinMode==='disable')return;if(pilotSession&&!pilotSession.free&&!pilotPin)return;return securityPinSaveExisting38.call(this);};
+const securityPinDisable38=$('pilotPinDisable').onclick;$('pilotPinDisable').onclick=function(){if(pilotSession?.free)return;return securityPinDisable38.call(this);};
+const securityWelcome38=welcomeLabels15;welcomeLabels15=function(){securityWelcome38();if(!returning15)document.querySelector('#welcome [data-i="freeNotice"]').textContent=t('securityWelcome38');};
+const securityTranslate38=translate;translate=function(){securityTranslate38();$('securityPinTitle38').textContent=t(securityLength38===4?'securityPin4_38':'securityPin6_38');};
 translate();
